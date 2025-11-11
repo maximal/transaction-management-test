@@ -1,0 +1,11 @@
+### Get transactions
+GET http://localhost/api/v1/transactions?user_id=4&page=1
+
+### Generate test transactions
+POST http://localhost/api/v1/transactions
+Content-Type: application/json
+
+{
+	"user_id": 2,
+	"count": 100
+}

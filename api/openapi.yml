@@ -1,0 +1,125 @@
+openapi: 3.1.0
+
+info:
+  title: 'Transaction Management System API'
+  version: 1.0.0
+  description: OpenAPI specification for the transaction management system.
+
+paths:
+
+  /api/v1/transactions:
+
+    get:
+      operationId: api_v1_transactions__get
+      summary: List transactions for given user
+      description: Lists test transactions for given user.
+      tags:
+        - /api/v1
+      responses:
+        200:
+          description: Returns transactions list witn paginator.
+      parameters:
+        - name: user_id
+          in: query
+          required: true
+          description: User ID from `1`
+          schema:
+            type: integer
+            minimum: 1
+            example: 55
+        - name: type
+          in: query
+          required: false
+          description: Transaction type; `all` (default, the same as omitted), `bet`, `win`
+          schema:
+            type: string
+            enum:
+              - bet
+              - win
+              - all
+            example: all
+        - name: page
+          in: query
+          required: false
+          description: Page number from `1` for paging; default is `1`
+          schema:
+            type: integer
+            minimum: 1
+            example: 1
+        - name: per_page
+          in: query
+          required: false
+          description: Page size from `1` to `1000` for paging; default is `10`
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            example: 100
+
+    post:
+      operationId: api_v1_transactions__post
+      summary: Create test transactions for given user
+      description: Generates test transactions for given user.
+      tags:
+        - /api/v1
+      responses:
+        202:
+          description: Tasks for generation is accepted by the message queue.
+        503:
+          description: Message queue unavailable.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: number
+                  description: User ID from `1` to `99`
+                  minimum: 1
+                  example: 55
+                count:
+                  type: number
+                  description: Transactions count from `1` to `100`
+                  minimum: 1
+                  maximum: 100
+                  example: 66
+              required:
+                - user_id
+                - count
+
+  /api/v1/health:
+    get:
+      operationId: api_v1_health__get
+      summary: 'API server healthcheck'
+      description: Basic healthcheck.
+      tags:
+        - /api/v1
+      responses:
+        200:
+          description: 'Shows `{"ok": true}`.'
+        500:
+          description: 'Shows `{"ok": false}`.'
+
+  /favicon.ico:
+    get:
+      operationId: api_favicon__get
+      summary: 'favicon.ico'
+      description: Gets favicon.ico file with no content.
+      tags:
+        - /
+      responses:
+        204:
+          description: No content, in order to not show errors in the browser when exploring API
+
+  /openapi.yml:
+    get:
+      operationId: api_favicon__get
+      summary: 'OpenAPI specification'
+      description: Prints YAML OpenAPI specification.
+      tags:
+        - /
+      responses:
+        200:
+          description: YAML OpenAPI specification

@@ -1,0 +1,14 @@
+/.vscode/
+/.idea/
+
+# Binaries
+/api/serve/serve
+/api/serve/serve.exe
+
+/cmd/consumer/consumer
+/cmd/consumer/consumer.exe
+
+/cmd/generator/generator
+/cmd/generator/generator.exe
+
+.DS_Store

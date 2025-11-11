@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="auto">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="description" content="OpenAPI Specification" />
+	<title>OpenAPI Specification</title>
+	<link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@latest/swagger-ui.css" />
+</head>
+
+<body>
+
+	<header class="header">
+
+	</header>
+
+	<main id="sijeko-openapi-ui"></main>
+
+	<footer class="footer">
+
+	</footer>
+
+
+	<script src="https://unpkg.com/swagger-ui-dist@latest/swagger-ui-bundle.js"
+		crossorigin></script>
+	<script>
+		window.onload = () => {
+			window.ui = SwaggerUIBundle({
+				//url: 'https://petstore3.swagger.io/api/v3/openapi.json',
+				url: '/openapi.yml',
+				dom_id: '#sijeko-openapi-ui',
+			});
+		};
+	</script>
+</body>
+
+</html>
